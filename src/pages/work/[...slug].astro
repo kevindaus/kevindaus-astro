@@ -65,7 +65,10 @@ const agencies = [...new Set((items ?? []).map((w) => w.data.via).filter(Boolean
         <p class="mono mt-8 border border-accent px-3 py-2 text-accent-ink" role="note">Placeholder case study: no real project has been supplied yet. This page is not indexed and is left out of production builds.</p>
       )}
       <header class="mt-8 grid gap-8 md:grid-cols-12">
-        <p class="mono text-muted md:col-span-3">{item.data.category}</p>
+        <div class="md:col-span-3">
+          <p class="mono text-muted">{item.data.category}</p>
+          {item.data.wip && <p class="mono mt-3 inline-block border border-accent px-1.5 py-0.5 text-accent-ink">Work in progress</p>}
+        </div>
         <div class="md:col-span-9">
           <h1 class="text-display" transition:name={`work-title-${item.id}`}>{item.data.title}</h1>
           <p class="mt-6 max-w-[52ch] text-xl leading-snug text-muted">{item.data.description}</p>

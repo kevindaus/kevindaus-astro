@@ -51,6 +51,7 @@ const work = defineCollection({
       coverPosition: z.string().default('center'), // CSS object-position for cropped cards, e.g. 'left top'
       url: z.url().optional(),     // live project URL; leave out to show no link
       order: z.number().default(100),     // lower = earlier in lists
+      wip: z.boolean().default(false),    // a real project still being built: shows a "Work in progress" badge
       placeholder: z.boolean().default(false),
       draft: z.boolean().default(false),
     }).refine((d) => !d.cover || d.coverAlt !== undefined, { message: 'cover needs coverAlt', path: ['coverAlt'] }),
