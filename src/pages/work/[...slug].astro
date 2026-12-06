@@ -80,11 +80,12 @@ const agencies = [...new Set((items ?? []).map((w) => w.data.via).filter(Boolean
         <div><dt class="mono text-muted">{item.data.role ? 'My role' : 'Type'}</dt><dd class="mt-1">{item.data.role ?? item.data.clientType ?? item.data.category}</dd></div>
         <div><dt class="mono text-muted">Stack</dt><dd class="mt-1">{item.data.stack.join(', ')}</dd></div>
         <div>
-          <dt class="mono text-muted">{item.data.via ? 'Worked on with' : item.data.url ? 'Live site' : 'Date'}</dt>
+          <dt class="mono text-muted">{item.data.via ? 'Worked on with' : item.data.url ? 'Live site' : item.data.wip ? 'Status' : 'Date'}</dt>
           <dd class="mt-1">{item.data.via
             ? item.data.via
             : item.data.url
               ? <a href={item.data.url} class="text-link link-underline" rel="noopener" target="_blank">{new URL(item.data.url).hostname}<span class="sr-only"> (opens in a new tab)</span></a>
+              : item.data.wip ? 'Work in progress'
               : item.data.date ? <time datetime={item.data.date.toISOString()}>{fmtDate(item.data.date)}</time> : '—'}</dd>
         </div>
       </dl>
